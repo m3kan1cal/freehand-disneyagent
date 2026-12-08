@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "freehand-disney"
+version = "0.1.0"
+description = "A weather-gated Disney World trip-planning agent for Microsoft's FreeHand harness"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = ["freehand-kit", "rich>=13.7"]
+
+[project.scripts]
+disney = "freehand_disney.cli:main"
+freehand-disney = "freehand_disney.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.uv.sources]
+freehand-kit = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/freehand_disney"]
+
+[tool.freehand-disney]
+# Project defaults for `disney plan`; the CLI's --model/--provider still win.
+model = "gpt-6.1-terra"
+provider = "openai-responses"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

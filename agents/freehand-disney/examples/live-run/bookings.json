@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-08T15:49:37+00:00",
+  "seed": "disney",
+  "weather_aware": true,
+  "trip": {
+    "start": "2026-12-09",
+    "end": "2026-12-13",
+    "check_out": "2026-12-14",
+    "days": 5,
+    "party_size": 2,
+    "resort": "Disney's Pop Century Resort",
+    "ticket_type": "Park Hopper"
+  },
+  "resort": {
+    "name": "Disney's Pop Century Resort",
+    "check_in": "2026-12-09",
+    "check_out": "2026-12-14",
+    "nights": 5,
+    "rooms": 1,
+    "nightly_rate_usd": 195,
+    "confirmation": "WDW-3A278C"
+  },
+  "tickets": {
+    "type": "Park Hopper",
+    "quantity": 2,
+    "days": 5,
+    "price_per_person_per_day_usd": 189,
+    "subtotal_usd": 1890,
+    "confirmation": "WDW-6CF120"
+  },
+  "park_reservations": [
+    {
+      "date": "2026-12-09",
+      "park": "EPCOT",
+      "park_key": "epcot",
+      "attractions": [
+        "Guardians of the Galaxy: Cosmic Rewind",
+        "Remy's Ratatouille Adventure",
+        "Test Track"
+      ],
+      "weather_note": "Mainly clear, 19-26\u00b0C, rain 10%, wind 12 km/h",
+      "confirmation": "WDW-F24FBF"
+    },
+    {
+      "date": "2026-12-10",
+      "park": "Magic Kingdom",
+      "park_key": "mk",
+      "attractions": [
+        "Space Mountain",
+        "Haunted Mansion",
+        "Seven Dwarfs Mine Train"
+      ],
+      "weather_note": "Partly cloudy, 20-27\u00b0C, rain 15%, wind 14 km/h",
+      "confirmation": "WDW-06BA3F"
+    },
+    {
+      "date": "2026-12-11",
+      "park": "Disney's Hollywood Studios",
+      "park_key": "hs",
+      "attractions": [
+        "Slinky Dog Dash",
+        "The Twilight Zone Tower of Terror",
+        "Mickey & Minnie's Runaway Railway"
+      ],
+      "weather_note": "Overcast, 18-25\u00b0C, rain 20%, wind 11 km/h",
+      "confirmation": "WDW-F3F6DF"
+    },
+    {
+      "date": "2026-12-12",
+      "park": "Disney's Animal Kingdom",
+      "park_key": "ak",
+      "attractions": [
+        "Kilimanjaro Safaris",
+        "Na'vi River Journey",
+        "Avatar Flight of Passage"
+      ],
+      "weather_note": "Mainly clear, 18-24\u00b0C, rain 10%, wind 9 km/h",
+      "confirmation": "WDW-78CEB1"
+    },
+    {
+      "date": "2026-12-13",
+      "park": "Disney Springs",
+      "park_key": "springs",
+      "attractions": [
+        "Gideon's Bakehouse",
+        "Aerophile Balloon Flight",
+        "Cirque du Soleil Drawn to Life"
+      ],
+      "weather_note": "Partly cloudy, 21-28\u00b0C, rain 25%, wind 16 km/h",
+      "confirmation": "WDW-5E4AC3"
+    }
+  ],
+  "dining_reservations": [
+    {
+      "date": "2026-12-09",
+      "time": "18:30",
+      "venue": "Space 220 Restaurant",
+      "party_size": 2,
+      "confirmation": "WDW-1BC42E"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "18:30",
+      "venue": "Jungle Navigation Co. Skipper Canteen",
+      "party_size": 2,
+      "confirmation": "WDW-D19570"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "18:30",
+      "venue": "Sci-Fi Dine-In Theater Restaurant",
+      "party_size": 2,
+      "confirmation": "WDW-0D6EDC"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "18:30",
+      "venue": "Tiffins Restaurant",
+      "party_size": 2,
+      "confirmation": "WDW-72264B"
+    },
+    {
+      "date": "2026-12-13",
+      "time": "18:30",
+      "venue": "Chef Art Smith's Homecomin'",
+      "party_size": 2,
+      "confirmation": "WDW-3EC95B"
+    }
+  ],
+  "budget": {
+    "tickets_usd": 1890,
+    "resort_usd": 975,
+    "dining_usd": 650,
+    "incidentals_usd": 250,
+    "total_usd": 3765
+  },
+  "disclaimer": "All resorts, tickets, park reservations, dining reservations, prices and confirmation numbers in this file are fictional. Nothing is booked or charged."
+}
