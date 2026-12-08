@@ -39,22 +39,84 @@ agents/*  ──▶  packages/*
 
 A shared package never imports an agent.
 
-## Quick start
+## Getting started
+
+### Prerequisites
+
+- [uv](https://docs.astral.sh/uv/)
+- Python 3.12 (uv fetches it from `.python-version`)
+- The FreeHand CLI:
+
+  ```bash
+  uv tool install freehand-ai --python 3.12
+  ```
+
+- An OpenAI API key
+
+### Credentials
+
+The recommended option keeps the key out of the model's bash environment:
+
+```bash
+freehand login openai
+```
+
+Or use the agent's env file:
+
+```bash
+cp agents/freehand-disney/.env.example agents/freehand-disney/.env.local
+# edit .env.local and set OPENAI_API_KEY=...
+```
+
+A shell export wins over the file. Never commit `.env.local` or an API key.
+
+### Default model
+
+The Disney agent defaults to **`gpt-6.1-terra` over `openai-responses`**. That
+lives in the agent's own `pyproject.toml`:
+
+```toml
+[tool.freehand-disney]
+model = "gpt-6.1-terra"
+provider = "openai-responses"
+```
+
+`uv run disney doctor --offline` shows the resolved model. Override it per run
+with `--model`/`--provider`, or see the
+[agent README](agents/freehand-disney/README.md) for Anthropic and
+OpenAI-compatible providers.
+
+### Run it
 
 ```bash
 uv sync
 
 cd agents/freehand-disney
 
-uv run disney doctor --offline            # environment and model check
-uv run disney demo --trace                # simulated agent, no credentials needed
+uv run disney doctor --offline                # environment and model check
+uv run disney demo --trace                    # simulated agent, no credentials needed
 uv run disney plan --synthetic good --trace   # deterministic weather, real agent loop
-uv run disney plan --trace                # live forecast, then FreeHand
+uv run disney plan --trace                    # live forecast, then FreeHand
 ```
+
+- `disney demo` is simulated and needs no credentials.
+- `disney plan` calls FreeHand and needs a model credential.
+- `--synthetic good` uses deterministic weather. `disney plan --trace` uses live
+  Open-Meteo weather.
+- Model inference is billed by your provider. The captured example run cost
+  about $0.02.
 
 Run agents from their own directory so the CLI loads that agent's `.env.local`.
 See the [Disney agent README](agents/freehand-disney/README.md) for the full
 command and flag reference.
+
+## Security
+
+FreeHand has no sandbox and runs commands with your permissions. This example
+uses fictional reservations and prices; for untrusted tasks, run it in a
+container or VM. Never commit `.env.local` or API keys. See the
+[agent README](agents/freehand-disney/README.md#security) for the full security
+notes.
 
 ## Agents
 
