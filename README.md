@@ -41,6 +41,13 @@ A shared package never imports an agent.
 
 ## Getting started
 
+### Clone
+
+```bash
+git clone https://github.com/m3kan1cal/freehand-disneyagent.git
+cd freehand-disneyagent
+```
+
 ### Prerequisites
 
 - [uv](https://docs.astral.sh/uv/)
